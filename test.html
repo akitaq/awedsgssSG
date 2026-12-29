@@ -2,8 +2,8 @@
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fffaf0}svg{width:180px;height:180px;fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}#c{stroke:#ee5b4d;stroke-dasharray:283;stroke-dashoffset:283;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .2s}.ok #c,.ok #v{stroke:#2f9f98}.no #x{stroke:#ee5b4d}#v,#x{stroke:none}</style></head>
 <body><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="45" stroke="#eadfce"/><circle id="c" cx="55" cy="55" r="45"/><path id="v" d="M35 57L49 71L76 41"/><path id="x" d="M39 39L71 71M71 39L39 71"/></svg>
 <script>
-(async()=>{const N=21,$=i=>document.getElementById(i);let ok=0,bad=0,next=0;
-const one=async n=>{for(let k=0;k<4;k++){const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);try{const r=await fetch('a'+n+'.js?v=584bc0d6'+(k?'&r='+k:''),{signal:c.signal});if(!r.ok)throw 0;const x=await r.text();clearTimeout(to);if(x.length<100)throw 0;ok++;$('c').style.strokeDashoffset=283*(1-ok/N);return}catch(e){clearTimeout(to);await new Promise(r=>setTimeout(r,600*(k+1)))}}bad++};
+(async()=>{const N=32,$=i=>document.getElementById(i);let ok=0,bad=0,next=0;
+const one=async n=>{for(let k=0;k<4;k++){const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);try{const r=await fetch('a'+n+'.js?v=8e7e5888'+(k?'&r='+k:''),{signal:c.signal});if(!r.ok)throw 0;const x=await r.text();clearTimeout(to);if(x.length<100)throw 0;ok++;$('c').style.strokeDashoffset=283*(1-ok/N);return}catch(e){clearTimeout(to);await new Promise(r=>setTimeout(r,600*(k+1)))}}bad++};
 await Promise.all([0,1,2].map(async()=>{while(next<N)await one(next++)}));
 document.body.className=bad?'no':'ok';
 })();
