@@ -1,11 +1,10 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Проверка</title>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fffaf0;color:#2a2233;font:20px/1.4 system-ui,sans-serif;text-align:center}main{padding:28px;max-width:420px}h1{font-size:34px;margin:0 0 12px}#b{height:16px;border:3px solid #2a2233;border-radius:10px;overflow:hidden;margin:22px 0}#b i{display:block;height:100%;width:0;background:#ee5b4d;transition:width .2s}#s{color:#6d6478;font-size:17px}</style></head>
-<body><main><h1 id="h">Проверяю…</h1><div id="b"><i id="i"></i></div><p id="t">Подожди немного, не закрывай.</p><p id="s"></p></main>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>✓</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fffaf0}svg{width:180px;height:180px;fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}#c{stroke:#ee5b4d;stroke-dasharray:283;stroke-dashoffset:283;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .2s}.ok #c,.ok #v{stroke:#2f9f98}.no #x{stroke:#ee5b4d}#v,#x{stroke:none}</style></head>
+<body><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="45" stroke="#eadfce"/><circle id="c" cx="55" cy="55" r="45"/><path id="v" d="M35 57L49 71L76 41"/><path id="x" d="M39 39L71 71M71 39L39 71"/></svg>
 <script>
-(async()=>{const N=21,$=i=>document.getElementById(i),t0=performance.now();let ok=0,re=0,bad=0,next=0;
-const one=async n=>{for(let k=0;k<4;k++){const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);try{const r=await fetch('a'+n+'.js?v=584bc0d6'+(k?'&r='+k:''),{signal:c.signal});if(!r.ok)throw 0;const x=await r.text();clearTimeout(to);if(x.length<100)throw 0;ok++;$('i').style.width=ok/N*100+'%';$('s').textContent=ok+' из '+N;return}catch(e){clearTimeout(to);re++;await new Promise(r=>setTimeout(r,600*(k+1)))}}bad++};
+(async()=>{const N=21,$=i=>document.getElementById(i);let ok=0,bad=0,next=0;
+const one=async n=>{for(let k=0;k<4;k++){const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);try{const r=await fetch('a'+n+'.js?v=584bc0d6'+(k?'&r='+k:''),{signal:c.signal});if(!r.ok)throw 0;const x=await r.text();clearTimeout(to);if(x.length<100)throw 0;ok++;$('c').style.strokeDashoffset=283*(1-ok/N);return}catch(e){clearTimeout(to);await new Promise(r=>setTimeout(r,600*(k+1)))}}bad++};
 await Promise.all([0,1,2].map(async()=>{while(next<N)await one(next++)}));
-const s=((performance.now()-t0)/1000).toFixed(1);
-if(!bad){$('h').textContent='Всё ок!';$('t').textContent='Кинь скрин Богдану и жди завтра.';$('b').querySelector('i').style.background='#2f9f98'}else{$('h').textContent='Не загрузилось';$('t').textContent='Кинь скрин Богдану.'}
-$('s').textContent=ok+' из '+N+', '+s+' сек'+(re?', повторов: '+re:'')})();
+document.body.className=bad?'no':'ok';
+})();
 </script></body></html>
